@@ -1,0 +1,11 @@
+[START] -> triage -> [retrieve] -> [generate] -> [verify]
+                                     |                 |
+                                     v                 v
+                                  [safe_failure]    [finalize]
+
+Routing rules:
+- out_of_scope -> refuse
+- requires_clarification -> clarify
+- otherwise -> retrieve
+- verification fail + attempts < MAX_ATTEMPTS -> generate
+- verification fail + attempts >= MAX_ATTEMPTS -> safe_failure
